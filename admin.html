@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ORS+ · Admin</title>
+  <link rel="icon" href="assets/favicon.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="shell">
+    <div class="nav">
+      <div class="brand">
+        <img src="assets/logo.svg" class="logo" alt="ORS+ Logo"/>
+        <h1>ORS<span class="plus">+</span></h1>
+      </div>
+      <nav class="links">
+        <a href="index.html">Jobs</a>
+        <a class="active" href="admin.html">Admin</a>
+      </nav>
+      <div class="controls">
+        <button id="theme-btn" class="chip">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="login-card" class="card" style="max-width:560px; margin-inline:auto;">
+      <h2>Admin Login</h2>
+      <p class="muted">Demo login (no backend): use any email, password: <code>admin123</code></p>
+      <div class="grid-2">
+        <label class="stack">Email<input id="admin-email" type="email" placeholder="admin@ors.plus"/></label>
+        <label class="stack">Password<input id="admin-pass" type="password" placeholder="admin123"/></label>
+      </div>
+      <button id="login-btn" class="btn primary">Login</button>
+      <p id="login-status" class="muted"></p>
+    </section>
+
+    <section id="admin-ui" class="hide">
+      <div class="grid-2">
+        <section class="card">
+          <header class="between">
+            <h2>Jobs</h2>
+            <div class="row">
+              <button id="logout" class="chip">Logout</button>
+              <button id="seed" class="chip">Seed Data</button>
+            </div>
+          </header>
+
+          <div class="grid-4">
+            <input id="job-title" placeholder="Job title"/>
+            <input id="job-location" placeholder="Location"/>
+            <select id="job-type">
+              <option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option>
+            </select>
+            <input id="job-salary" type="number" placeholder="Salary ₹/year"/>
+            <input id="job-deadline" type="date" />
+            <input id="job-benefits" placeholder="Benefits (comma-separated)"/>
+            <input id="job-skills" placeholder="Skills (comma-separated)"/>
+            <button id="add-job" class="btn primary">Add Job</button>
+          </div>
+
+          <ul id="job-list" class="list"></ul>
+        </section>
+
+        <section class="card">
+          <header class="between"><h2>Applications</h2>
+            <div class="row">
+              <select id="filter-by-job"><option value="">All Jobs</option></select>
+              <select id="filter-by-status">
+                <option value="">Any Status</option>
+                <option>Applied</option><option>Shortlisted</option><option>Interview</option><option>Hired</option><option>Rejected</option>
+              </select>
+              <input id="search-app" placeholder="Search name / email / skills"/>
+              <button id="export" class="chip">Export CSV</button>
+            </div>
+          </header>
+          <ul id="app-list" class="list"></ul>
+          <p id="no-apps" class="muted" style="display:none">No applications.</p>
+        </section>
+      </div>
+
+      <section class="card">
+        <header class="between"><h2>Analytics</h2></header>
+        <canvas id="pipeline" height="120"></canvas>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell foot">
+    <small>© <span id="year"></span> ORS+. Admin</small>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ORS+ · Find Jobs</title>
+  <link rel="icon" href="assets/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="shell">
+    <div class="nav">
+      <div class="brand">
+        <img src="assets/logo.svg" class="logo" alt="ORS+ Logo"/>
+        <h1>ORS<span class="plus">+</span></h1>
+      </div>
+      <nav class="links">
+        <a class="active" href="index.html">Jobs</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="controls">
+        <button id="theme-btn" class="chip">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero card">
+      <div>
+        <h2 class="title">Find your next role</h2>
+        <p class="muted">Search by title, skills, location, or company. Apply in one click.</p>
+      </div>
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="Search: e.g., Python, Hyderabad, Frontend" />
+        <select id="type">
+          <option value="">Any Type</option>
+          <option>Full-time</option>
+          <option>Part-time</option>
+          <option>Internship</option>
+          <option>Contract</option>
+        </select>
+        <select id="loc"><option value="">Any Location</option></select>
+        <button id="reset" class="btn">Reset</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <aside class="card sticky">
+        <h3>Filters</h3>
+        <label class="stack">
+          Salary (min, ₹/year)
+          <input id="min-salary" type="number" placeholder="0"/>
+        </label>
+        <label class="stack">
+          Only open roles
+          <input id="only-open" type="checkbox" checked/>
+        </label>
+        <label class="stack">
+          Required skill
+          <input id="skill" type="text" placeholder="e.g., SQL"/>
+        </label>
+      </aside>
+
+      <section class="card">
+        <ul id="jobs" class="list"></ul>
+        <p id="empty" class="muted" style="display:none">No jobs match your filters.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell foot">
+    <small>© <span id="year"></span> ORS+. All rights reserved.</small>
+  </footer>
+
+  <!-- Apply Modal -->
+  <dialog id="apply" class="modal">
+    <form id="apply-form" method="dialog" class="card modal-body">
+      <header class="modal-head">
+        <div>
+          <h3>Apply for <span id="job-title"></span></h3>
+          <p class="muted" id="job-sub"></p>
+        </div>
+        <button type="button" id="close" class="chip">✕</button>
+      </header>
+      <div class="grid-2 gap">
+        <label class="stack">Full Name<input name="name" required placeholder="Your full name"/></label>
+        <label class="stack">Email<input name="email" type="email" required placeholder="you@example.com"/></label>
+        <label class="stack">Phone<input name="phone" required pattern="\+?[0-9\- ]{7,15}" placeholder="+91 98765 43210"/></label>
+        <label class="stack">Experience (years)<input name="experience" type="number" min="0" max="40" value="0" required/></label>
+        <label class="stack">Skills (comma-separated)<input name="skills" required placeholder="Python, SQL, ML"/></label>
+        <label class="stack">Portfolio / LinkedIn<input name="portfolio" type="url" placeholder="https://..."/></label>
+        <label class="stack span-2">Cover Letter<textarea name="cover" rows="4" placeholder="Why you're a great fit"></textarea></label>
+      </div>
+      <input type="hidden" name="jobId" id="job-id"/>
+      <menu class="modal-actions">
+        <button type="submit" class="btn primary">Submit</button>
+        <button type="button" id="cancel" class="btn">Cancel</button>
+      </menu>
+      <p id="apply-status" class="muted"></p>
+    </form>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
